@@ -1,0 +1,28 @@
+/* Screen 8, Saved for next time */
+#saved{padding:26px 28px 64px;text-align:center}
+#saved .top{margin-bottom:18px}
+.moment{width:210px;height:210px;overflow:visible;display:block;margin:0 auto}
+.settle{transform-box:fill-box;transform-origin:center;animation:settle 2.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes settle{from{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+.moonin{transform-box:fill-box;transform-origin:center;animation:moonin 1.8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes moonin{from{transform:scale(.6);opacity:0}}
+.halo{transform-box:fill-box;transform-origin:center;animation:halo 5s ease-in-out infinite}
+@keyframes halo{50%{transform:scale(1.1);opacity:.6}}
+#saved h1{font:italic 500 40px/1.15 var(--serif);margin-top:4px}
+.sub{margin:8px auto 0;font:500 21px/1.35 var(--serif);color:var(--latte);max-width:290px}
+.dlabel{margin-top:26px;font-size:13px;color:var(--sage)}
+.day{font:500 44px/1.1 var(--serif);color:var(--cream)}
+.twline{display:block;width:62%;margin:30px auto 0;overflow:visible}
+#saved h3{font:500 26px var(--serif);margin-top:28px}
+.again{list-style:none;padding:0;margin:14px auto 0;width:100%;max-width:310px;text-align:left;display:flex;flex-direction:column;gap:12px}
+.again li{display:flex;gap:12px;align-items:baseline;font-size:15.5px;line-height:1.45;color:var(--cream)}
+.again li b{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--sage);color:var(--sage);font:600 12.5px/22px var(--sans);text-align:center}
+.soon{position:relative;width:100%;margin-top:34px;padding:22px 24px 20px;text-align:left}
+.soon .shape{position:absolute;inset:0;width:100%;height:100%}
+.soon .shape path{fill:rgba(248,241,231,.04);stroke:rgba(163,177,138,.6);stroke-width:1}
+.soon>*{position:relative}
+.soon h4{font:italic 500 22px var(--serif);color:var(--sage);text-align:center}
+.soon ul{list-style:none;padding:0;margin-top:10px;display:flex;flex-direction:column;gap:10px}
+.soon li{display:flex;gap:10px;align-items:baseline;font-size:14.5px;line-height:1.45;color:var(--latte)}
+.soon li svg{flex:none;width:12px;height:12px;transform:translateY(1px)}
+#saved .foot{margin-top:36px}

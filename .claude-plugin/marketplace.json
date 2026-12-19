@@ -1,0 +1,14 @@
+{
+  "name": "phew",
+  "owner": {
+    "name": "Leafy Luna, LLC"
+  },
+  "description": "Debt can feel heavy. Phew helps you carry it, one small step at a time.",
+  "plugins": [
+    {
+      "name": "phew",
+      "source": "./",
+      "category": "personal finance"
+    }
+  ]
+}

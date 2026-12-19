@@ -1,0 +1,21 @@
+{
+  "start": "2027-01",
+  "income": 5200,
+  "bills": {"Rent": 1650, "Power and water": 180, "Phone and internet": 120, "Car payment": 310, "Insurance": 190},
+  "monthly_for_cards": 900,
+  "cards": [
+    {"name": "Blue card", "balance": 6400, "apr": 27.99},
+    {"name": "Store card", "balance": 1150, "apr": 31.24},
+    {"name": "Travel card", "balance": 3800, "apr": 22.49}
+  ],
+  "spending": {
+    "cushion": 100,
+    "categories": {
+      "Groceries": {"now": 720, "cap": 620},
+      "Eating out": {"now": 340, "cap": 180},
+      "Gas": {"now": 210, "cap": 200},
+      "Shopping": {"now": 260, "cap": 150},
+      "Fun and subscriptions": {"now": 140, "cap": 90}
+    }
+  }
+}

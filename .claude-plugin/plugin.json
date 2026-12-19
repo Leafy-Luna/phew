@@ -1,0 +1,17 @@
+{
+  "name": "phew",
+  "displayName": "Phew",
+  "version": "1.0.0",
+  "description": "Debt can feel heavy. Phew helps you carry it, one small step at a time.",
+  "author": {
+    "name": "Leafy Luna, LLC"
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "keywords": [
+    "debt",
+    "budget",
+    "credit cards",
+    "money",
+    "payoff"
+  ]
+}
