@@ -27,46 +27,95 @@ html,body{background:var(--cocoa)}
 body{min-height:100vh;color:var(--cream);font-family:var(--sans);display:flex;justify-content:center;overflow-x:hidden}
 main{position:relative;width:100%;max-width:460px;padding:36px 26px 56px;text-align:center}
 main>*{position:relative}
+.screen{position:relative;width:100%;max-width:460px;min-height:100vh;overflow:hidden;overflow:clip;padding:30px 26px 52px;text-align:center}
+.screen>*{position:relative}
+.screen section{position:relative;scroll-margin-top:60px}
+[hidden]{display:none!important}
+
+/* The cozy night, the same as inside Phew */
 .mist{position:absolute!important;border-radius:50%;filter:blur(60px);pointer-events:none;animation:float 22s ease-in-out infinite}
 .m1{width:420px;height:300px;top:-80px;left:-120px;background:#6B4532;opacity:.75}
-.m2{width:360px;height:280px;top:30%;right:-160px;background:#E8A598;opacity:.16;animation-delay:-7s}
-.m3{width:460px;height:260px;bottom:-60px;left:-80px;background:#A3B18A;opacity:.3;animation-delay:-13s}
+.m2{width:360px;height:280px;top:34%;right:-160px;background:#E8A598;opacity:.16;animation-delay:-7s}
+.m3{width:460px;height:260px;bottom:-60px;left:-80px;background:#A3B18A;opacity:.32;animation-delay:-13s}
+.m4{width:300px;height:220px;top:20%;left:-140px;background:#D2693F;opacity:.12;animation-delay:-4s}
 @keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(24px,-30px)}}
-.moon{width:180px;height:180px;display:block;margin:0 auto;overflow:visible}
-.turn{transform-origin:100px 100px;animation:spin 60s linear infinite}
+.spirals,.grain{position:absolute!important;inset:0;width:100%;height:100%;pointer-events:none}
+.grain{opacity:.22;mix-blend-mode:soft-light}
 @keyframes spin{to{transform:rotate(360deg)}}
+.moon{width:200px;height:200px;display:block;margin:14px auto 0;overflow:visible}
+.turn{transform-origin:100px 100px;animation:spin 60s linear infinite}
 .halo{transform-box:fill-box;transform-origin:center;animation:halo 5s ease-in-out infinite}
 @keyframes halo{50%{transform:scale(1.1);opacity:.6}}
 .star{animation:twinkle 6s ease-in-out infinite}.star:nth-child(2n){animation-delay:-2s}.star:nth-child(3n){animation-delay:-4s}
 @keyframes twinkle{0%,100%{opacity:.35}50%{opacity:1}}
+
 h1{font:italic 500 64px/1 var(--serif);margin-top:6px}
 .by{font-size:13px;letter-spacing:.08em;color:var(--sage);margin-top:6px}
-.lead{font:500 25px/1.3 var(--serif);color:var(--cream);margin:22px auto 0;max-width:340px}
+.lead{font:500 25px/1.3 var(--serif);margin:22px auto 0;max-width:340px}
 .sub{font-size:16px;line-height:1.55;color:var(--latte);margin:12px auto 0;max-width:340px}
-.pebble{position:relative;display:inline-flex;align-items:center;justify-content:center;width:230px;height:76px;margin-top:28px;font:600 17px var(--sans);color:var(--cream);text-decoration:none}
+.hint{font-size:14px;color:var(--latte);margin-top:10px}
+.phone{margin:30px auto 0;max-width:340px;font-size:14.5px;line-height:1.5;color:var(--latte)}
+.phone b{color:var(--cream)}
+footer{margin-top:36px;font-size:13px;line-height:1.6;color:var(--latte)}
+
+/* The pebble button. The quiet one is just its outline. */
+.pebble{position:relative;display:inline-flex;align-items:center;justify-content:center;width:220px;height:76px;border:0;background:none;cursor:pointer;font:600 17px var(--sans);color:var(--cream);text-decoration:none}
 .pebble svg{position:absolute;inset:0;width:100%;height:100%}
 .pebble span{position:relative}
 .pebble:hover path{fill:#BF5A33}
-.pebble:focus-visible{outline:2px solid var(--blush);outline-offset:4px;border-radius:40px}
-.hint{font-size:13.5px;color:var(--latte);opacity:.85;margin-top:10px}
-h2{font:italic 500 32px var(--serif);margin-top:48px}
-ol{list-style:none;margin:20px auto 0;display:flex;flex-direction:column;gap:14px;text-align:left}
-li{position:relative;padding:18px 20px 18px 62px;border:1px solid rgba(163,177,138,.45);border-radius:22px 26px 20px 28px;background:rgba(248,241,231,.04)}
-li b.n{position:absolute;left:18px;top:18px;width:28px;height:28px;border-radius:50%;border:1px solid var(--sage);color:var(--sage);font:600 13px/26px var(--sans);text-align:center}
-li h3{font:500 22px/1.2 var(--serif);color:var(--cream)}
-li p{font-size:15px;line-height:1.5;color:var(--latte);margin-top:6px}
-li a{color:var(--blush);font-weight:600;text-underline-offset:3px}
-.say{display:inline-block;margin-top:8px;padding:6px 14px;border-radius:16px;background:rgba(232,165,152,.16);color:var(--cream);font-weight:600}
-.phone{margin:28px auto 0;max-width:340px;font-size:14.5px;line-height:1.5;color:var(--latte)}
-.phone b{color:var(--cream)}
-footer{margin-top:44px;font-size:13px;line-height:1.6;color:var(--latte);opacity:.8}
+.quiet{width:170px;height:64px}
+.quiet path,.quiet:hover path{fill:rgba(248,241,231,.05);stroke:#A3B18A;stroke-width:1.4;vector-effect:non-scaling-stroke}
+.quiet:hover path{fill:rgba(163,177,138,.2)}
+.quiet circle{display:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blush);outline-offset:4px;border-radius:24px}
+#intro .pebble{margin-top:28px}
+
+/* One step */
+.top{display:flex;align-items:center;justify-content:center;min-height:44px}
+.back{position:absolute;left:-8px;top:0;width:46px;height:44px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.moons{display:flex;gap:9px}
+.moons svg{width:24px;height:24px;overflow:visible}
+.count{font-size:13px;letter-spacing:.06em;color:var(--sage);margin-top:10px}
+h2{font:italic 500 40px/1.1 var(--serif);margin-top:4px;outline:none}
+.why{font:500 21px/1.35 var(--serif);color:var(--latte);margin:10px auto 0;max-width:350px}
+.step ol{list-style:none;counter-reset:n;text-align:left;margin:10px auto 0;max-width:360px}
+.step li{counter-increment:n;position:relative;padding:7px 0 7px 44px;font-size:16px;line-height:1.5;color:var(--latte)}
+.step li::before{content:counter(n);position:absolute;left:4px;top:5px;width:28px;height:28px;border:1px solid var(--sage);border-radius:52% 48% 55% 45%/48% 54% 46% 52%;color:var(--sage);font:600 13px/26px var(--sans);text-align:center}
+.step b{color:var(--cream);font-weight:600}
+.step li a{color:var(--blush);text-underline-offset:3px}
+.note{position:relative;max-width:360px;margin:16px auto 0;padding:14px 18px;text-align:left;font-size:15px;line-height:1.55;color:var(--latte);border:1px solid rgba(163,177,138,.6);border-radius:24px 30px 22px 32px/28px 22px 30px 24px;background:rgba(248,241,231,.04)}
+.fix{border-color:rgba(232,165,152,.6);background:rgba(232,165,152,.08)}
+.lost{margin-top:14px;padding:10px 14px;background:none;border:0;cursor:pointer;font:400 15px var(--sans);color:var(--blush);text-decoration:underline;text-underline-offset:4px}
+.nav{margin-top:12px}
+
+/* The clips: Claude's screens, redrawn. At rest, each shows how it ends. */
+.clip{position:relative;width:320px;max-width:100%;height:176px;margin:20px auto 12px;overflow:hidden;text-align:left;font-size:13px;color:var(--cream);background:#2A1810;border:1px solid rgba(234,219,200,.22);border-radius:26px 32px 24px 34px/30px 24px 34px 26px}
+.clip>*{position:absolute}
+.clip .go{background:var(--terra);padding:8px 15px;border-radius:18px 22px 17px 23px}
+.clip .panel{background:#4A2E20;border-radius:12px;padding:9px 13px}
+.clip .dim{color:#C9B6A0}
+.clip .after{animation:after 7s infinite}
+.clip .ring{border:2px solid var(--blush);border-radius:20px 24px 19px 25px;animation:ring 7s infinite}
+.clip .hand{width:22px;height:26px;animation:move 7s infinite}
+.clip .hand.two{transform:translate(-62px,46px);animation-name:move2}
+.switch{width:42px;height:24px;border-radius:12px;background:#2A7DE1;animation:blue 7s infinite}
+.switch i{position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transform:translateX(18px);animation:slide 7s infinite}
+@keyframes after{0%,48%{opacity:0}56%,100%{opacity:1}}
+@keyframes ring{0%,14%{opacity:0}24%,100%{opacity:1}}
+@keyframes move{0%,10%{transform:translate(-90px,80px)}40%{transform:none}46%{transform:scale(.82)}52%,100%{transform:none}}
+@keyframes move2{0%,8%{transform:translate(-130px,90px)}36%,52%{transform:none}43%{transform:scale(.82)}72%,100%{transform:translate(-62px,46px)}}
+@keyframes blue{0%,46%{background:#8A7768}52%,100%{background:#2A7DE1}}
+@keyframes slide{0%,46%{transform:none}52%,100%{transform:translateX(18px)}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
-<main>
-  <div class="mist m1"></div><div class="mist m2"></div><div class="mist m3"></div>
+<main class="screen">
+  <div class="mist m1"></div><div class="mist m2"></div><div class="mist m3"></div><div class="mist m4"></div>
+  <svg class="spirals" viewBox="0 0 420 860" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.6 0 0 0 1.45" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></defs><g filter="url(#ink)"><g style="transform-origin:350px 150px;animation:spin 120s linear infinite"><path d="M354.0 150.0 L354.2 150.4 L354.4 150.9 L354.5 151.5 L354.5 152.0 L354.5 152.6 L354.4 153.2 L354.2 153.8 L353.9 154.4 L353.6 154.9 L353.2 155.5 L352.7 156.0 L352.1 156.5 L351.5 156.9 L350.8 157.2 L350.0 157.5 L349.2 157.7 L348.3 157.8 L347.5 157.8 L346.6 157.7 L345.7 157.5 L344.8 157.2 L343.9 156.8 L343.0 156.3 L342.2 155.6 L341.5 154.9 L340.8 154.1 L340.2 153.2 L339.7 152.2 L339.3 151.1 L339.0 150.0 L338.8 148.8 L338.8 147.6 L338.9 146.4 L339.1 145.1 L339.5 143.9 L340.0 142.7 L340.6 141.5 L341.4 140.4 L342.3 139.4 L343.3 138.5 L344.5 137.6 L345.7 136.9 L347.1 136.3 L348.5 135.8 L350.0 135.5 L351.5 135.3 L353.1 135.4 L354.7 135.5 L356.3 135.9 L357.8 136.4 L359.3 137.1 L360.8 138.0 L362.2 139.0 L363.4 140.2 L364.6 141.6 L365.6 143.1 L366.5 144.7 L367.2 146.4 L367.7 148.1 L368.0 150.0 L368.1 151.9 L368.1 153.8 L367.8 155.8 L367.3 157.7 L366.6 159.6 L365.7 161.4 L364.6 163.1 L363.3 164.8 L361.8 166.3 L360.2 167.6 L358.4 168.8 L356.4 169.8 L354.4 170.6 L352.2 171.2 L350.0 171.5 L347.7 171.6 L345.4 171.5 L343.1 171.1 L340.9 170.5 L338.7 169.6 L336.5 168.5 L334.5 167.2 L332.6 165.6 L330.9 163.9 L329.4 161.9 L328.0 159.8 L326.9 157.5 L326.0 155.1 L325.4 152.6 L325.0 150.0 L324.9 147.4 L325.1 144.7 L325.6 142.1 L326.3 139.5 L327.3 136.9 L328.6 134.5 L330.2 132.2 L332.0 130.0 L334.1 128.1 L336.3 126.3 L338.8 124.8 L341.4 123.6 L344.2 122.6 L347.0 121.9 L350.0 121.5 L353.0 121.4 L356.0 121.7 L359.0 122.2 L362.0 123.1 L364.8 124.3 L367.6 125.8 L370.2 127.6 L372.6 129.7 L374.8 132.0 L376.7 134.6 L378.4 137.4 L379.8 140.3 L380.8 143.4 L381.6 146.7 L382.0 150.0 L382.1 153.4 L381.8 156.8 L381.1 160.1 L380.1 163.4 L378.7 166.6 L377.0 169.6 L375.0 172.5 L372.7 175.2 L370.0 177.6 L367.2 179.7 L364.1 181.6 L360.8 183.1 L357.3 184.3 L353.7 185.1 L350.0 185.5 L346.3 185.5 L342.5 185.2 L338.8 184.4 L335.2 183.3 L331.7 181.8 L328.3 179.9 L325.2 177.6 L322.2 175.0 L319.6 172.1 L317.2 168.9 L315.2 165.5 L313.6 161.8 L312.3 158.0 L311.4 154.1 L311.0 150.0 L311.0 145.9 L311.4 141.8 L312.2 137.7 L313.5 133.8 L315.2 129.9 L317.3 126.3 L319.8 122.8 L322.7 119.6 L325.8 116.7 L329.3 114.2 L333.1 112.0 L337.1 110.2 L341.3 108.9 L345.6 108.0 L350.0 107.5 L354.5 107.5 L358.9 108.0 L363.3 108.9 L367.7 110.3 L371.8 112.2 L375.8 114.5 L379.5 117.2 L383.0 120.3 L386.1 123.8 L388.8 127.6 L391.2 131.7 L393.1 136.0 L394.5 140.5 L395.5 145.2 L396.0 150.0 L396.0 154.8 L395.5 159.7 L394.4 164.4 L392.9 169.1 L390.8 173.6 L388.3 177.9 L385.4 181.9 L382.0 185.6 L378.3 188.9 L374.2 191.9 L369.8 194.4 L365.1 196.4 L360.2 198.0 L355.1 199.0 L350.0 199.5 L344.8 199.5 L339.6 198.9 L334.5 197.7 L329.5 196.1 L324.7 193.9 L320.1 191.2 L315.8 188.0 L311.8 184.4 L308.3 180.3 L305.1 175.9 L302.4 171.2 L300.3 166.2 L298.6 160.9 L297.5 155.5 L297.0 150.0 L297.1 144.4 L297.7 138.9 L298.9 133.4 L300.7 128.1 L303.1 122.9 L306.0 118.0 L309.4 113.4 L313.3 109.2 L317.6 105.4 L322.3 102.1 L327.4 99.2 L332.8 96.9 L338.4 95.2 L344.1 94.0 L350.0 93.5 L355.9 93.6 L361.8 94.3 L367.7 95.6 L373.4 97.5 L378.8 100.1 L384.0 103.2 L388.9 106.8 L393.4 110.9 L397.4 115.6 L401.0 120.6 L404.0 126.0 L406.4 131.7 L408.2 137.6 L409.4 143.8 L410.0 150.0 L409.9 156.3 L409.1 162.6 L407.7 168.8 L405.7 174.8 L403.0 180.6 L399.7 186.1 L395.8 191.2 L391.4 196.0 L386.5 200.2 L381.2 204.0 L375.4 207.2 L369.4 209.7 L363.1 211.7 L356.6 212.9 L350.0 213.5 L343.3 213.4 L336.7 212.6 L330.2 211.1 L323.8 208.9 L317.7 206.0 L311.9 202.5 L306.4 198.4 L301.4 193.7 L296.9 188.6 L293.0 182.9 L289.6 176.9 L286.9 170.5 L284.9 163.8 L283.6 157.0 L283.0 150.0" fill="none" stroke="#A3B18A" stroke-width=".8" opacity="0.35"/></g><g style="transform-origin:70px 520px;animation:spin 150s reverse linear infinite"><path d="M74.0 520.0 L74.2 520.4 L74.4 520.9 L74.6 521.5 L74.6 522.1 L74.6 522.7 L74.5 523.3 L74.4 523.9 L74.1 524.6 L73.8 525.2 L73.3 525.8 L72.8 526.3 L72.2 526.8 L71.6 527.3 L70.8 527.7 L70.0 528.0 L69.1 528.2 L68.2 528.3 L67.3 528.4 L66.3 528.3 L65.3 528.1 L64.4 527.8 L63.4 527.3 L62.5 526.8 L61.6 526.1 L60.8 525.3 L60.0 524.4 L59.3 523.5 L58.8 522.4 L58.3 521.2 L58.0 520.0 L57.8 518.7 L57.7 517.4 L57.8 516.0 L58.1 514.7 L58.5 513.3 L59.0 512.0 L59.7 510.7 L60.5 509.5 L61.5 508.4 L62.7 507.3 L63.9 506.4 L65.3 505.5 L66.8 504.9 L68.4 504.4 L70.0 504.0 L71.7 503.8 L73.4 503.8 L75.2 504.0 L76.9 504.4 L78.7 505.0 L80.3 505.8 L82.0 506.7 L83.5 507.9 L84.9 509.2 L86.2 510.7 L87.3 512.3 L88.3 514.1 L89.0 516.0 L89.6 517.9 L90.0 520.0 L90.2 522.1 L90.1 524.3 L89.8 526.4 L89.2 528.6 L88.5 530.7 L87.5 532.7 L86.3 534.6 L84.8 536.4 L83.2 538.1 L81.3 539.6 L79.3 541.0 L77.2 542.1 L74.9 543.0 L72.5 543.6 L70.0 544.0 L67.5 544.1 L64.9 544.0 L62.3 543.6 L59.8 542.9 L57.3 541.9 L55.0 540.7 L52.7 539.2 L50.6 537.5 L48.6 535.5 L46.9 533.3 L45.4 531.0 L44.1 528.4 L43.1 525.7 L42.4 522.9 L42.0 520.0 L41.9 517.0 L42.1 514.1 L42.6 511.1 L43.4 508.2 L44.6 505.3 L46.1 502.6 L47.8 500.0 L49.8 497.6 L52.1 495.4 L54.7 493.4 L57.4 491.7 L60.4 490.3 L63.5 489.2 L66.7 488.4 L70.0 488.0 L73.4 487.9 L76.8 488.2 L80.1 488.8 L83.4 489.8 L86.7 491.1 L89.7 492.8 L92.7 494.8 L95.4 497.2 L97.8 499.8 L100.0 502.7 L101.9 505.8 L103.5 509.1 L104.7 512.6 L105.5 516.3 L106.0 520.0 L106.1 523.8 L105.7 527.6 L105.0 531.4 L103.9 535.1 L102.3 538.7 L100.4 542.1 L98.1 545.3 L95.5 548.3 L92.6 551.1 L89.3 553.5 L85.8 555.6 L82.1 557.3 L78.2 558.6 L74.2 559.5 L70.0 560.0 L65.8 560.0 L61.6 559.6 L57.4 558.8 L53.3 557.5 L49.3 555.8 L45.5 553.7 L42.0 551.1 L38.7 548.2 L35.7 544.9 L33.0 541.3 L30.8 537.5 L28.9 533.3 L27.5 529.0 L26.5 524.6 L26.0 520.0 L26.0 515.4 L26.4 510.7 L27.4 506.2 L28.8 501.7 L30.7 497.3 L33.1 493.2 L35.9 489.3 L39.1 485.7 L42.7 482.5 L46.7 479.6 L50.9 477.1 L55.4 475.1 L60.1 473.6 L65.0 472.5 L70.0 472.0 L75.0 472.0 L80.1 472.5 L85.1 473.6 L90.0 475.2 L94.7 477.3 L99.2 479.9 L103.4 482.9 L107.3 486.5 L110.8 490.4 L113.9 494.7 L116.5 499.3 L118.7 504.2 L120.3 509.3 L121.4 514.6 L122.0 520.0 L122.0 525.5 L121.4 530.9 L120.2 536.3 L118.5 541.6 L116.2 546.7 L113.4 551.5 L110.0 556.0 L106.2 560.2 L102.0 564.0 L97.3 567.3 L92.3 570.2 L87.1 572.5 L81.5 574.3 L75.8 575.4 L70.0 576.0 L64.1 576.0 L58.2 575.3 L52.4 574.0 L46.8 572.1 L41.3 569.7 L36.1 566.6 L31.3 563.0 L26.8 558.9 L22.8 554.3 L19.2 549.3 L16.2 544.0 L13.7 538.3 L11.8 532.4 L10.6 526.2 L10.0 520.0" fill="none" stroke="#EADBC8" stroke-width=".8" opacity="0.18"/></g><g style="transform-origin:330px 760px;animation:spin 100s linear infinite"><path d="M334.0 760.0 L334.2 760.4 L334.3 760.9 L334.4 761.4 L334.4 762.0 L334.4 762.5 L334.3 763.1 L334.1 763.7 L333.8 764.3 L333.5 764.8 L333.1 765.3 L332.6 765.8 L332.0 766.3 L331.4 766.7 L330.7 767.0 L330.0 767.2 L329.2 767.4 L328.4 767.5 L327.6 767.5 L326.7 767.4 L325.8 767.2 L325.0 766.9 L324.1 766.5 L323.3 766.0 L322.6 765.4 L321.8 764.7 L321.2 763.9 L320.6 763.0 L320.2 762.1 L319.8 761.1 L319.5 760.0 L319.3 758.9 L319.3 757.7 L319.4 756.6 L319.6 755.4 L320.0 754.2 L320.5 753.1 L321.1 752.0 L321.8 750.9 L322.7 749.9 L323.7 749.0 L324.8 748.2 L326.0 747.5 L327.2 747.0 L328.6 746.5 L330.0 746.2 L331.5 746.1 L332.9 746.1 L334.4 746.3 L335.9 746.6 L337.4 747.2 L338.8 747.8 L340.2 748.7 L341.5 749.6 L342.7 750.8 L343.8 752.0 L344.7 753.4 L345.5 754.9 L346.2 756.6 L346.7 758.2 L347.0 760.0 L347.1 761.8 L347.1 763.6 L346.8 765.5 L346.3 767.3 L345.7 769.0 L344.8 770.8 L343.8 772.4 L342.5 773.9 L341.1 775.3 L339.6 776.6 L337.9 777.7 L336.1 778.6 L334.1 779.4 L332.1 779.9 L330.0 780.2 L327.9 780.4 L325.7 780.2 L323.5 779.9 L321.4 779.3 L319.3 778.5 L317.3 777.4 L315.4 776.2 L313.7 774.7 L312.0 773.0 L310.6 771.2 L309.3 769.2 L308.3 767.1 L307.4 764.8 L306.8 762.4 L306.5 760.0 L306.4 757.5 L306.6 755.0 L307.0 752.5 L307.7 750.1 L308.7 747.7 L309.9 745.4 L311.4 743.3 L313.1 741.2 L315.0 739.4 L317.2 737.8 L319.5 736.4 L321.9 735.2 L324.5 734.3 L327.2 733.6 L330.0 733.2 L332.8 733.2 L335.7 733.4 L338.5 733.9 L341.2 734.8 L343.9 735.9 L346.5 737.3 L348.9 739.0 L351.2 740.9 L353.2 743.1 L355.0 745.5 L356.6 748.2 L357.9 750.9 L358.9 753.9 L359.6 756.9 L360.0 760.0 L360.1 763.2 L359.8 766.3 L359.1 769.5 L358.2 772.6 L356.9 775.5 L355.3 778.4 L353.4 781.1 L351.2 783.6 L348.8 785.8 L346.1 787.9 L343.2 789.6 L340.1 791.0 L336.8 792.1 L333.5 792.9 L330.0 793.2 L326.5 793.3 L323.0 792.9 L319.5 792.2 L316.1 791.2 L312.8 789.7 L309.7 788.0 L306.7 785.8 L304.0 783.4 L301.5 780.7 L299.3 777.7 L297.4 774.5 L295.9 771.1 L294.7 767.5 L293.9 763.8 L293.5 760.0 L293.5 756.2 L293.9 752.3 L294.7 748.5 L295.9 744.8 L297.5 741.2 L299.4 737.8 L301.7 734.6 L304.4 731.6 L307.4 728.9 L310.7 726.5 L314.2 724.5 L317.9 722.8 L321.8 721.5 L325.9 720.7 L330.0 720.2 L334.2 720.3 L338.4 720.7 L342.5 721.6 L346.5 722.9 L350.4 724.6 L354.1 726.8 L357.6 729.3 L360.8 732.2 L363.7 735.5 L366.3 739.0 L368.5 742.9 L370.3 746.9 L371.6 751.1 L372.5 755.5 L373.0 760.0" fill="none" stroke="#D2693F" stroke-width=".8" opacity="0.25"/></g></g></svg>
+  <svg class="grain" aria-hidden="true"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .9  0 0 0 .9 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
 
+  <section id="intro">
   <svg class="moon" viewBox="0 0 200 200" role="img" aria-label="A full moon with stars around it">
     <defs><radialGradient id="mg"><stop offset="0" stop-color="#E8A598" stop-opacity=".55"/><stop offset="1" stop-color="#E8A598" stop-opacity="0"/></radialGradient></defs>
     <circle class="halo" cx="100" cy="100" r="70" fill="url(#mg)"/>
@@ -78,35 +127,129 @@ footer{margin-top:44px;font-size:13px;line-height:1.6;color:var(--latte);opacity
     <g><circle class="star" cx="100" cy="14" r="2.4" fill="#F8F1E7"/><circle class="star" cx="168" cy="44" r="1.8" fill="#E8A598"/><circle class="star" cx="186" cy="112" r="2" fill="#F8F1E7"/>
       <circle class="star" cx="150" cy="176" r="1.8" fill="#F8F1E7"/><circle class="star" cx="62" cy="182" r="2.2" fill="#E8A598"/><circle class="star" cx="16" cy="120" r="1.8" fill="#F8F1E7"/><circle class="star" cx="34" cy="46" r="2" fill="#F8F1E7"/></g>
   </svg>
-
   <h1>Phew</h1>
   <p class="by">BY LEAFY LUNA</p>
   <p class="lead">Debt can feel heavy. Phew helps you carry it, one small step at a time.</p>
   <p class="sub">You'll leave with a plan that works for you, and a date to look forward to: your debt free day.</p>
-
-  <a class="pebble" href="phew.zip" download>
-    <svg viewBox="-6 -6 212 84" preserveAspectRatio="none" aria-hidden="true"><path fill="#D2693F" d="M30 8 C 70 -2, 120 6, 160 4 C 192 2, 204 26, 196 44 C 188 64, 150 60, 120 66 C 84 72, 40 70, 16 56 C -2 46, 2 16, 30 8Z"/></svg>
-    <span>Download Phew</span>
-  </a>
+  <a class="pebble" href="#step1"><svg viewBox="-6 -6 212 84" preserveAspectRatio="none" aria-hidden="true"><path fill="#D2693F" d="M30 8 C 70 -2, 120 6, 160 4 C 192 2, 204 26, 196 44 C 188 64, 150 60, 120 66 C 84 72, 40 70, 16 56 C -2 46, 2 16, 30 8Z"><animate attributeName="d" dur="7s" repeatCount="indefinite" values="M30 8 C 70 -2, 120 6, 160 4 C 192 2, 204 26, 196 44 C 188 64, 150 60, 120 66 C 84 72, 40 70, 16 56 C -2 46, 2 16, 30 8Z;M26 10 C 66 2, 118 10, 158 6 C 196 4, 202 30, 192 48 C 182 66, 148 58, 116 64 C 82 70, 36 66, 14 52 C 0 42, 4 18, 26 10Z;M30 8 C 70 -2, 120 6, 160 4 C 192 2, 204 26, 196 44 C 188 64, 150 60, 120 66 C 84 72, 40 70, 16 56 C -2 46, 2 16, 30 8Z" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></path><circle cx="40" cy="22" r="1.4" fill="#F8F1E7" opacity=".8"/><circle cx="168" cy="48" r="1.2" fill="#F8F1E7" opacity=".7"/><circle cx="150" cy="16" r="1" fill="#3B2418" opacity=".5"/><circle cx="30" cy="48" r="1" fill="#3B2418" opacity=".45"/></svg><span>I'm ready</span></a>
   <p class="hint">Free. Your plan stays on your computer, just for you.</p>
-
-  <h2>Five small steps</h2>
-  <ol>
-    <li><b class="n">1</b><h3>Get Claude</h3>
-      <p>Phew lives inside Claude, a friendly AI assistant. <a href="https://claude.ai">Create your account at no cost</a> with just your email. Already have one? Sign in and keep going.</p></li>
-    <li><b class="n">2</b><h3>Download Phew</h3>
-      <p>Click the <b>Download Phew</b> button above. A file called phew.zip lands in your Downloads folder.</p></li>
-    <li><b class="n">3</b><h3>Make room for Phew</h3>
-      <p>Head to <a href="https://claude.ai/settings/capabilities">your Claude settings</a> and switch on <b>Code execution and file creation</b>.</p></li>
-    <li><b class="n">4</b><h3>Bring Phew home</h3>
-      <p>Pop over to <a href="https://claude.ai/customize/plugins">Plugins</a>. Choose <b>Add</b>, then <b>Upload plugin</b>, and pick phew.zip from your Downloads folder.</p></li>
-    <li><b class="n">5</b><h3>Say hello</h3>
-      <p>All set! Start a new chat and say:</p><span class="say">Help me pay off my cards</span></li>
-  </ol>
-
   <p class="phone"><b>On your phone?</b> These steps work best on a computer. Save this page and open it there.</p>
-
   <footer>Made by Leafy Luna, LLC.<br>Phew is free for people and nonprofits.</footer>
+  </section>
+
+  <!-- Step 1 -->
+  <section class="step" id="step1">
+  <div class="top"><a class="back" href="#intro" aria-label="Back"><svg width="30" height="20" viewBox="0 0 30 20" fill="none" stroke="#EADBC8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 10.5C22 9.6 14 10.8 3 10.1"/><path d="M9.4 3.6C7 6 5 8.2 2.6 10.2c2.8 2.1 4.7 3.9 7.3 6.6"/></svg></a><div class="moons" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#4A2E20" stroke="#A3B18A" stroke-width=".8"/><path d="M12 4A8 8 0 0 1 12 20A5.12 8 0 0 0 12 4Z" fill="#EADBC8"/><circle cx="12" cy="12" r="11.500" fill="none" stroke="#E8A598" stroke-width="1"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#4A2E20" stroke="#A3B18A" stroke-width=".8"/><path d="M12 4A8 8 0 0 1 12 20A0.01 8 0 0 1 12 4Z" fill="none"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#4A2E20" stroke="#A3B18A" stroke-width=".8"/><path d="M12 4A8 8 0 0 1 12 20A2.88 8 0 0 1 12 4Z" fill="none"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#4A2E20" stroke="#A3B18A" stroke-width=".8"/><path d="M12 4A8 8 0 0 1 12 20A5.60 8 0 0 1 12 4Z" fill="none"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#4A2E20" stroke="#A3B18A" stroke-width=".8"/><circle cx="12" cy="12" r="8" fill="none"/></svg></div></div>
+  <p class="count">Step 1 of 5</p>
+  <h2 tabindex="-1">Open Claude</h2>
+  <p class="why">Phew lives inside Claude, a friendly AI assistant. That's where you'll chat.</p>
+  <div class="clip" aria-hidden="true"><span class="go" style="left:106px;top:26px">Open Claude</span><span class="panel after dim" style="left:36px;top:106px;width:246px">Type here to chat</span><svg class="hand" style="left:168px;top:46px" viewBox="0 0 22 26"><path d="M3 2C4 8 4 14 4.4 20c2-1.300 3.400-2.900 5-4.400 1.300 2.700 2.200 5.200 3.700 7.900 1.200-.3 2.300-.8 3.300-1.500-1.300-2.700-2.600-5-3.600-7.700 2.200-.1 4.300-.2 6.400-.7C13.800 9.800 8.600 5.700 3 2Z" fill="#F8F1E7" stroke="#3B2418" stroke-width="1.300" stroke-linejoin="round"/></svg></div>
+  <a class="pebble" href="https://claude.ai" target="_blank" rel="noopener"><svg viewBox="-6 -6 212 84" preserveAspectRatio="none" aria-hidden="true"><path fill="#D2693F" d="M30 8 C 70 -2, 120 6, 160 4 C 192 2, 204 26, 196 44 C 188 64, 150 60, 120 66 C 84 72, 40 70, 16 56 C -2 46, 2 16, 30 8Z"><animate attributeName="d" dur="7s" repeatCount="indefinite" values="M30 8 C 70 -2, 120 6, 160 4 C 192 2, 204 26, 196 44 C 188 64, 150 60, 120 66 C 84 72, 40 70, 16 56 C -2 46, 2 16, 30 8Z;M26 10 C 66 2, 118 10, 158 6 C 196 4, 202 30, 192 48 C 182 66, 148 58, 116 64 C 82 70, 36 66, 14 52 C 0 42, 4 18, 26 10Z;M30 8 C 70 -2, 120 6, 160 4 C 192 2, 204 26, 196 44 C 188 64, 150 60, 120 66 C 84 72, 40 70, 16 56 C -2 46, 2 16, 30 8Z" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></path><circle cx="40" cy="22" r="1.4" fill="#F8F1E7" opacity=".8"/><circle cx="168" cy="48" r="1.2" fill="#F8F1E7" opacity=".7"/><circle cx="150" cy="16" r="1" fill="#3B2418" opacity=".5"/><circle cx="30" cy="48" r="1" fill="#3B2418" opacity=".45"/></svg><span>Open Claude</span></a>
+  <ol>
+    <li>Click <b>Open Claude</b>. It opens in a new tab.</li>
+    <li>Sign in, or create an account at no cost.</li>
+    <li>Come back to this tab.</li>
+  </ol>
+  <p class="note"><b>It worked if:</b> You can see a box to type in. That's Claude.</p>
+  <button class="lost" type="button" aria-expanded="false" aria-controls="fix1">I don't see this</button>
+  <p class="note fix" id="fix1">Look in your email for a message from Claude. The button inside signs you in.</p>
+  <div class="nav"><a class="pebble quiet" href="#step2" ><svg viewBox="-6 -6 212 84" preserveAspectRatio="none" aria-hidden="true"><path fill="#D2693F" d="M30 8 C 70 -2, 120 6, 160 4 C 192 2, 204 26, 196 44 C 188 64, 150 60, 120 66 C 84 72, 40 70, 16 56 C -2 46, 2 16, 30 8Z"><animate attributeName="d" dur="7s" repeatCount="indefinite" values="M30 8 C 70 -2, 120 6, 160 4 C 192 2, 204 26, 196 44 C 188 64, 150 60, 120 66 C 84 72, 40 70, 16 56 C -2 46, 2 16, 30 8Z;M26 10 C 66 2, 118 10, 158 6 C 196 4, 202 30, 192 48 C 182 66, 148 58, 116 64 C 82 70, 36 66, 14 52 C 0 42, 4 18, 26 10Z;M30 8 C 70 -2, 120 6, 160 4 C 192 2, 204 26, 196 44 C 188 64, 150 60, 120 66 C 84 72, 40 70, 16 56 C -2 46, 2 16, 30 8Z" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></path><circle cx="40" cy="22" r="1.4" fill="#F8F1E7" opacity=".8"/><circle cx="168" cy="48" r="1.2" fill="#F8F1E7" opacity=".7"/><circle cx="150" cy="16" r="1" fill="#3B2418" opacity=".5"/><circle cx="30" cy="48" r="1" fill="#3B2418" opacity=".45"/></svg><span>Next</span></a></div>
+  </section>
+
+  <!-- Step 2 -->
+  <section class="step" id="step2">
+  <div class="top"><a class="back" href="#step1" aria-label="Back"><svg width="30" height="20" viewBox="0 0 30 20" fill="none" stroke="#EADBC8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 10.5C22 9.6 14 10.8 3 10.1"/><path d="M9.4 3.6C7 6 5 8.2 2.6 10.2c2.8 2.1 4.7 3.9 7.3 6.6"/></svg></a><div class="moons" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#4A2E20" stroke="#A3B18A" stroke-width=".8"/><path d="M12 4A8 8 0 0 1 12 20A5.12 8 0 0 0 12 4Z" fill="#EADBC8"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#4A2E20" stroke="#A3B18A" stroke-width=".8"/><path d="M12 4A8 8 0 0 1 12 20A0.01 8 0 0 1 12 4Z" fill="#EADBC8"/><circle cx="12" cy="12" r="11.500" fill="none" stroke="#E8A598" stroke-width="1"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#4A2E20" stroke="#A3B18A" stroke-width=".8"/><path d="M12 4A8 8 0 0 1 12 20A2.88 8 0 0 1 12 4Z" fill="none"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#4A2E20" stroke="#A3B18A" stroke-width=".8"/><path d="M12 4A8 8 0 0 1 12 20A5.60 8 0 0 1 12 4Z" fill="none"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#4A2E20" stroke="#A3B18A" stroke-width=".8"/><circle cx="12" cy="12" r="8" fill="none"/></svg></div></div>
+  <p class="count">Step 2 of 5</p>
+  <h2 tabindex="-1">Check one switch</h2>
+  <p class="why">Phew uses small bits of code to work out your plan. This switch lets Claude run them.</p>
+  <div class="clip" aria-hidden="true"><b style="left:24px;top:20px">Capabilities</b><span style="left:24px;top:69px">Create and edit files</span><span class="switch" style="left:248px;top:66px"><i></i></span><span class="ring" style="left:238px;top:56px;width:62px;height:44px"></span><span class="after dim" style="left:24px;top:122px">Blue means it's on</span><svg class="hand" style="left:272px;top:80px" viewBox="0 0 22 26"><path d="M3 2C4 8 4 14 4.4 20c2-1.300 3.400-2.900 5-4.400 1.300 2.700 2.200 5.200 3.700 7.900 1.200-.3 2.300-.8 3.300-1.500-1.300-2.700-2.600-5-3.600-7.700 2.200-.1 4.300-.2 6.400-.7C13.800 9.800 8.600 5.700 3 2Z" fill="#F8F1E7" stroke="#3B2418" stroke-width="1.300" stroke-linejoin="round"/></svg></div>
+  <a class="pebble" href="https://claude.ai/settings/capabilities" target="_blank" rel="noopener"><svg viewBox="-6 -6 212 84" preserveAspectRatio="none" aria-hidden="true"><path fill="#D2693F" d="M30 8 C 70 -2, 120 6, 160 4 C 192 2, 204 26, 196 44 C 188 64, 150 60, 120 66 C 84 72, 40 70, 16 56 C -2 46, 2 16, 30 8Z"><animate attributeName="d" dur="7s" repeatCount="indefinite" values="M30 8 C 70 -2, 120 6, 160 4 C 192 2, 204 26, 196 44 C 188 64, 150 60, 120 66 C 84 72, 40 70, 16 56 C -2 46, 2 16, 30 8Z;M26 10 C 66 2, 118 10, 158 6 C 196 4, 202 30, 192 48 C 182 66, 148 58, 116 64 C 82 70, 36 66, 14 52 C 0 42, 4 18, 26 10Z;M30 8 C 70 -2, 120 6, 160 4 C 192 2, 204 26, 196 44 C 188 64, 150 60, 120 66 C 84 72, 40 70, 16 56 C -2 46, 2 16, 30 8Z" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></path><circle cx="40" cy="22" r="1.4" fill="#F8F1E7" opacity=".8"/><circle cx="168" cy="48" r="1.2" fill="#F8F1E7" opacity=".7"/><circle cx="150" cy="16" r="1" fill="#3B2418" opacity=".5"/><circle cx="30" cy="48" r="1" fill="#3B2418" opacity=".45"/></svg><span>Open settings</span></a>
+  <ol>
+    <li>Click <b>Open settings</b>.</li>
+    <li>Find <b>Create and edit files</b>.</li>
+    <li>Already blue? You're all set. If it's gray, click it once.</li>
+    <li>Return to this tab.</li>
+  </ol>
+  <p class="note"><b>It worked if:</b> The switch is blue. There's another one just below it, about the internet. Phew doesn't need that, so you can leave it as it is.</p>
+  <button class="lost" type="button" aria-expanded="false" aria-controls="fix2">I don't see this</button>
+  <p class="note fix" id="fix2">Sign in to Claude first, then click <b>Open settings</b> again. On some accounts the switch is called <b>Code execution and file creation</b>.</p>
+  <div class="nav"><a class="pebble quiet" href="#step3" ><svg viewBox="-6 -6 212 84" preserveAspectRatio="none" aria-hidden="true"><path fill="#D2693F" d="M30 8 C 70 -2, 120 6, 160 4 C 192 2, 204 26, 196 44 C 188 64, 150 60, 120 66 C 84 72, 40 70, 16 56 C -2 46, 2 16, 30 8Z"><animate attributeName="d" dur="7s" repeatCount="indefinite" values="M30 8 C 70 -2, 120 6, 160 4 C 192 2, 204 26, 196 44 C 188 64, 150 60, 120 66 C 84 72, 40 70, 16 56 C -2 46, 2 16, 30 8Z;M26 10 C 66 2, 118 10, 158 6 C 196 4, 202 30, 192 48 C 182 66, 148 58, 116 64 C 82 70, 36 66, 14 52 C 0 42, 4 18, 26 10Z;M30 8 C 70 -2, 120 6, 160 4 C 192 2, 204 26, 196 44 C 188 64, 150 60, 120 66 C 84 72, 40 70, 16 56 C -2 46, 2 16, 30 8Z" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></path><circle cx="40" cy="22" r="1.4" fill="#F8F1E7" opacity=".8"/><circle cx="168" cy="48" r="1.2" fill="#F8F1E7" opacity=".7"/><circle cx="150" cy="16" r="1" fill="#3B2418" opacity=".5"/><circle cx="30" cy="48" r="1" fill="#3B2418" opacity=".45"/></svg><span>Next</span></a></div>
+  </section>
+
+  <!-- Step 3 -->
+  <section class="step" id="step3">
+  <div class="top"><a class="back" href="#step2" aria-label="Back"><svg width="30" height="20" viewBox="0 0 30 20" fill="none" stroke="#EADBC8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 10.5C22 9.6 14 10.8 3 10.1"/><path d="M9.4 3.6C7 6 5 8.2 2.6 10.2c2.8 2.1 4.7 3.9 7.3 6.6"/></svg></a><div class="moons" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#4A2E20" stroke="#A3B18A" stroke-width=".8"/><path d="M12 4A8 8 0 0 1 12 20A5.12 8 0 0 0 12 4Z" fill="#EADBC8"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#4A2E20" stroke="#A3B18A" stroke-width=".8"/><path d="M12 4A8 8 0 0 1 12 20A0.01 8 0 0 1 12 4Z" fill="#EADBC8"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#4A2E20" stroke="#A3B18A" stroke-width=".8"/><path d="M12 4A8 8 0 0 1 12 20A2.88 8 0 0 1 12 4Z" fill="#EADBC8"/><circle cx="12" cy="12" r="11.500" fill="none" stroke="#E8A598" stroke-width="1"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#4A2E20" stroke="#A3B18A" stroke-width=".8"/><path d="M12 4A8 8 0 0 1 12 20A5.60 8 0 0 1 12 4Z" fill="none"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#4A2E20" stroke="#A3B18A" stroke-width=".8"/><circle cx="12" cy="12" r="8" fill="none"/></svg></div></div>
+  <p class="count">Step 3 of 5</p>
+  <h2 tabindex="-1">Download Phew</h2>
+  <p class="why">You're getting one small file called phew.zip. Phew is packed inside.</p>
+  <div class="clip" aria-hidden="true"><span class="go" style="left:97px;top:26px">Download Phew</span><span class="panel after" style="left:116px;top:108px">phew.zip</span><svg class="hand" style="left:168px;top:46px" viewBox="0 0 22 26"><path d="M3 2C4 8 4 14 4.4 20c2-1.300 3.400-2.900 5-4.400 1.300 2.700 2.200 5.200 3.700 7.900 1.200-.3 2.300-.8 3.300-1.500-1.300-2.700-2.600-5-3.600-7.700 2.200-.1 4.300-.2 6.400-.7C13.800 9.800 8.600 5.700 3 2Z" fill="#F8F1E7" stroke="#3B2418" stroke-width="1.300" stroke-linejoin="round"/></svg></div>
+  <a class="pebble" href="phew.zip" download><svg viewBox="-6 -6 212 84" preserveAspectRatio="none" aria-hidden="true"><path fill="#D2693F" d="M30 8 C 70 -2, 120 6, 160 4 C 192 2, 204 26, 196 44 C 188 64, 150 60, 120 66 C 84 72, 40 70, 16 56 C -2 46, 2 16, 30 8Z"><animate attributeName="d" dur="7s" repeatCount="indefinite" values="M30 8 C 70 -2, 120 6, 160 4 C 192 2, 204 26, 196 44 C 188 64, 150 60, 120 66 C 84 72, 40 70, 16 56 C -2 46, 2 16, 30 8Z;M26 10 C 66 2, 118 10, 158 6 C 196 4, 202 30, 192 48 C 182 66, 148 58, 116 64 C 82 70, 36 66, 14 52 C 0 42, 4 18, 26 10Z;M30 8 C 70 -2, 120 6, 160 4 C 192 2, 204 26, 196 44 C 188 64, 150 60, 120 66 C 84 72, 40 70, 16 56 C -2 46, 2 16, 30 8Z" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></path><circle cx="40" cy="22" r="1.4" fill="#F8F1E7" opacity=".8"/><circle cx="168" cy="48" r="1.2" fill="#F8F1E7" opacity=".7"/><circle cx="150" cy="16" r="1" fill="#3B2418" opacity=".5"/><circle cx="30" cy="48" r="1" fill="#3B2418" opacity=".45"/></svg><span>Download Phew</span></a>
+  <ol>
+    <li>Click <b>Download Phew</b>.</li>
+    <li>Leave the file closed. Claude will unpack it for you.</li>
+  </ol>
+  <p class="note"><b>It worked if:</b> phew.zip is in your Downloads folder.</p>
+  <button class="lost" type="button" aria-expanded="false" aria-controls="fix3">I don't see this</button>
+  <p class="note fix" id="fix3">Open your Downloads folder and look for <b>phew</b>. Still missing? Click <b>Download Phew</b> once more.</p>
+  <div class="nav"><a class="pebble quiet" href="#step4" ><svg viewBox="-6 -6 212 84" preserveAspectRatio="none" aria-hidden="true"><path fill="#D2693F" d="M30 8 C 70 -2, 120 6, 160 4 C 192 2, 204 26, 196 44 C 188 64, 150 60, 120 66 C 84 72, 40 70, 16 56 C -2 46, 2 16, 30 8Z"><animate attributeName="d" dur="7s" repeatCount="indefinite" values="M30 8 C 70 -2, 120 6, 160 4 C 192 2, 204 26, 196 44 C 188 64, 150 60, 120 66 C 84 72, 40 70, 16 56 C -2 46, 2 16, 30 8Z;M26 10 C 66 2, 118 10, 158 6 C 196 4, 202 30, 192 48 C 182 66, 148 58, 116 64 C 82 70, 36 66, 14 52 C 0 42, 4 18, 26 10Z;M30 8 C 70 -2, 120 6, 160 4 C 192 2, 204 26, 196 44 C 188 64, 150 60, 120 66 C 84 72, 40 70, 16 56 C -2 46, 2 16, 30 8Z" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></path><circle cx="40" cy="22" r="1.4" fill="#F8F1E7" opacity=".8"/><circle cx="168" cy="48" r="1.2" fill="#F8F1E7" opacity=".7"/><circle cx="150" cy="16" r="1" fill="#3B2418" opacity=".5"/><circle cx="30" cy="48" r="1" fill="#3B2418" opacity=".45"/></svg><span>Next</span></a></div>
+  </section>
+
+  <!-- Step 4 -->
+  <section class="step" id="step4">
+  <div class="top"><a class="back" href="#step3" aria-label="Back"><svg width="30" height="20" viewBox="0 0 30 20" fill="none" stroke="#EADBC8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 10.5C22 9.6 14 10.8 3 10.1"/><path d="M9.4 3.6C7 6 5 8.2 2.6 10.2c2.8 2.1 4.7 3.9 7.3 6.6"/></svg></a><div class="moons" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#4A2E20" stroke="#A3B18A" stroke-width=".8"/><path d="M12 4A8 8 0 0 1 12 20A5.12 8 0 0 0 12 4Z" fill="#EADBC8"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#4A2E20" stroke="#A3B18A" stroke-width=".8"/><path d="M12 4A8 8 0 0 1 12 20A0.01 8 0 0 1 12 4Z" fill="#EADBC8"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#4A2E20" stroke="#A3B18A" stroke-width=".8"/><path d="M12 4A8 8 0 0 1 12 20A2.88 8 0 0 1 12 4Z" fill="#EADBC8"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#4A2E20" stroke="#A3B18A" stroke-width=".8"/><path d="M12 4A8 8 0 0 1 12 20A5.60 8 0 0 1 12 4Z" fill="#EADBC8"/><circle cx="12" cy="12" r="11.500" fill="none" stroke="#E8A598" stroke-width="1"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#4A2E20" stroke="#A3B18A" stroke-width=".8"/><circle cx="12" cy="12" r="8" fill="none"/></svg></div></div>
+  <p class="count">Step 4 of 5</p>
+  <h2 tabindex="-1">Give the file to Claude</h2>
+  <p class="why">Right now Phew is only on your computer. This step adds it to Claude.</p>
+  <div class="clip" aria-hidden="true"><b style="left:24px;top:22px">Plugins</b><span style="left:236px;top:16px;background:#EADBC8;color:#3B2418;border-radius:9px;padding:6px 14px">Add</span><span class="panel after" style="left:132px;top:58px;width:166px;line-height:2.200">Upload plugin<br><span class="dim">Add custom connector<br>Create a plugin</span></span><span class="ring after" style="left:137px;top:64px;width:112px;height:34px"></span><svg class="hand two" style="left:262px;top:34px" viewBox="0 0 22 26"><path d="M3 2C4 8 4 14 4.4 20c2-1.300 3.400-2.900 5-4.400 1.300 2.700 2.200 5.200 3.700 7.900 1.200-.3 2.300-.8 3.300-1.500-1.300-2.700-2.600-5-3.600-7.700 2.200-.1 4.300-.2 6.400-.7C13.800 9.800 8.600 5.700 3 2Z" fill="#F8F1E7" stroke="#3B2418" stroke-width="1.300" stroke-linejoin="round"/></svg></div>
+  <a class="pebble" href="https://claude.ai/customize/plugins" target="_blank" rel="noopener"><svg viewBox="-6 -6 212 84" preserveAspectRatio="none" aria-hidden="true"><path fill="#D2693F" d="M30 8 C 70 -2, 120 6, 160 4 C 192 2, 204 26, 196 44 C 188 64, 150 60, 120 66 C 84 72, 40 70, 16 56 C -2 46, 2 16, 30 8Z"><animate attributeName="d" dur="7s" repeatCount="indefinite" values="M30 8 C 70 -2, 120 6, 160 4 C 192 2, 204 26, 196 44 C 188 64, 150 60, 120 66 C 84 72, 40 70, 16 56 C -2 46, 2 16, 30 8Z;M26 10 C 66 2, 118 10, 158 6 C 196 4, 202 30, 192 48 C 182 66, 148 58, 116 64 C 82 70, 36 66, 14 52 C 0 42, 4 18, 26 10Z;M30 8 C 70 -2, 120 6, 160 4 C 192 2, 204 26, 196 44 C 188 64, 150 60, 120 66 C 84 72, 40 70, 16 56 C -2 46, 2 16, 30 8Z" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></path><circle cx="40" cy="22" r="1.4" fill="#F8F1E7" opacity=".8"/><circle cx="168" cy="48" r="1.2" fill="#F8F1E7" opacity=".7"/><circle cx="150" cy="16" r="1" fill="#3B2418" opacity=".5"/><circle cx="30" cy="48" r="1" fill="#3B2418" opacity=".45"/></svg><span>Open Plugins</span></a>
+  <ol>
+    <li>Click <b>Open Plugins</b>.</li>
+    <li>Choose <b>Add</b>, near the top right.</li>
+    <li>Pick <b>Upload plugin</b>, the first one in the menu.</li>
+    <li>Select <b>phew.zip</b> from your Downloads folder.</li>
+    <li>Press <b>Upload</b>.</li>
+  </ol>
+  <p class="note"><b>It worked if:</b> Phew shows up in your list.</p>
+  <button class="lost" type="button" aria-expanded="false" aria-controls="fix4">I don't see this</button>
+  <p class="note fix" id="fix4">Look for <b>Plugins</b> in the menu on the left side of Claude.</p>
+  <div class="nav"><a class="pebble quiet" href="#step5" ><svg viewBox="-6 -6 212 84" preserveAspectRatio="none" aria-hidden="true"><path fill="#D2693F" d="M30 8 C 70 -2, 120 6, 160 4 C 192 2, 204 26, 196 44 C 188 64, 150 60, 120 66 C 84 72, 40 70, 16 56 C -2 46, 2 16, 30 8Z"><animate attributeName="d" dur="7s" repeatCount="indefinite" values="M30 8 C 70 -2, 120 6, 160 4 C 192 2, 204 26, 196 44 C 188 64, 150 60, 120 66 C 84 72, 40 70, 16 56 C -2 46, 2 16, 30 8Z;M26 10 C 66 2, 118 10, 158 6 C 196 4, 202 30, 192 48 C 182 66, 148 58, 116 64 C 82 70, 36 66, 14 52 C 0 42, 4 18, 26 10Z;M30 8 C 70 -2, 120 6, 160 4 C 192 2, 204 26, 196 44 C 188 64, 150 60, 120 66 C 84 72, 40 70, 16 56 C -2 46, 2 16, 30 8Z" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></path><circle cx="40" cy="22" r="1.4" fill="#F8F1E7" opacity=".8"/><circle cx="168" cy="48" r="1.2" fill="#F8F1E7" opacity=".7"/><circle cx="150" cy="16" r="1" fill="#3B2418" opacity=".5"/><circle cx="30" cy="48" r="1" fill="#3B2418" opacity=".45"/></svg><span>Next</span></a></div>
+  </section>
+
+  <!-- Step 5 -->
+  <section class="step" id="step5">
+  <div class="top"><a class="back" href="#step4" aria-label="Back"><svg width="30" height="20" viewBox="0 0 30 20" fill="none" stroke="#EADBC8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 10.5C22 9.6 14 10.8 3 10.1"/><path d="M9.4 3.6C7 6 5 8.2 2.6 10.2c2.8 2.1 4.7 3.9 7.3 6.6"/></svg></a><div class="moons" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#4A2E20" stroke="#A3B18A" stroke-width=".8"/><path d="M12 4A8 8 0 0 1 12 20A5.12 8 0 0 0 12 4Z" fill="#EADBC8"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#4A2E20" stroke="#A3B18A" stroke-width=".8"/><path d="M12 4A8 8 0 0 1 12 20A0.01 8 0 0 1 12 4Z" fill="#EADBC8"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#4A2E20" stroke="#A3B18A" stroke-width=".8"/><path d="M12 4A8 8 0 0 1 12 20A2.88 8 0 0 1 12 4Z" fill="#EADBC8"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#4A2E20" stroke="#A3B18A" stroke-width=".8"/><path d="M12 4A8 8 0 0 1 12 20A5.60 8 0 0 1 12 4Z" fill="#EADBC8"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#4A2E20" stroke="#A3B18A" stroke-width=".8"/><circle cx="12" cy="12" r="8" fill="#EADBC8"/><circle cx="12" cy="12" r="11.500" fill="none" stroke="#E8A598" stroke-width="1"/></svg></div></div>
+  <p class="count">Step 5 of 5</p>
+  <h2 tabindex="-1">Say hello</h2>
+  <p class="why">Phew is ready. You're done with the file and the settings.</p>
+  <div class="clip" aria-hidden="true"><span class="go" style="right:20px;top:26px">Help me pay off my cards</span><span class="panel after" style="left:20px;top:92px;width:210px;line-height:1.500">How are you feeling about money right now?</span></div>
+  
+  <ol>
+    <li>Start a new chat in <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>.</li>
+    <li>Type: <b>Help me pay off my cards</b></li>
+    <li>Press Enter.</li>
+  </ol>
+  <p class="note"><b>It worked if:</b> Phew answers and asks you something about how you're doing.</p>
+  <button class="lost" type="button" aria-expanded="false" aria-controls="fix5">I don't see this</button>
+  <p class="note fix" id="fix5">Type <b>/</b> in the chat box and pick Phew's <b>start</b> from the list.</p>
+  
+  </section>
 </main>
+<script>
+// One screen at a time. Without this script, every step simply shows on one long page.
+const screens = [...document.querySelectorAll("main > section")];
+function show(first) {
+  const now = screens.find(s => "#" + s.id === location.hash) || screens[0];
+  screens.forEach(s => { s.hidden = s !== now; });
+  scrollTo(0, 0);
+  if (first !== true) now.querySelector("h2")?.focus({ preventScroll: true });
+}
+document.querySelectorAll(".lost").forEach(b => {
+  const fix = document.getElementById(b.getAttribute("aria-controls"));
+  fix.hidden = true;
+  b.onclick = () => { fix.hidden = !fix.hidden; b.setAttribute("aria-expanded", String(!fix.hidden)); };
+});
+addEventListener("hashchange", show);
+show(true);
+</script>
 </body>
 </html>
